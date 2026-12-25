@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <title>SpecFlow</title>
+  <rect x="20" y="20" width="984" height="984" rx="220" fill="#000"/>
+  <g shape-rendering="crispEdges">
+    <path fill="#2DD66E" d="M672 352h80v40h-80zM632 392h120v40h-120zM592 432h120v40h-120zM312 472h80v40h-80zM552 472h120v40h-120zM312 512h120v40h-120zM512 512h120v40h-120zM352 552h240v40h-240zM392 592h160v40h-160zM432 632h80v40h-80z"/>
+    <path fill="#EDEDEE" d="M192 272h48v480h-48zM240 272h72v48h-72zM240 704h72v48h-72zM784 272h48v480h-48zM712 272h72v48h-72zM712 704h72v48h-72z"/>
+  </g>
+</svg>

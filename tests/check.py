@@ -70,7 +70,8 @@ for path in [*documents, *SKILLS.rglob("*.md")]:
     for command in re.findall(r"(?<![\w./])/(spec(?:-[a-z]+)*)\b(?![/.])", read(path)):
         check(command in COMMANDS, f"{path.name}: /{command} does not exist")
 for path in documents:
-    for link in re.findall(r"\]\(([^)#]+)", read(path)):
+    for link in re.findall(r"\]\(([^)#]+)|<img src=\"([^\"]+)", read(path)):
+        link = link[0] or link[1]
         check(link.startswith(("http", "mailto")) or (path.parent / link).exists(), f"{path.name}: broken link {link}")
 for command in COMMANDS:
     for path in (ROOT / "README.md", ROOT / "docs/COMMANDS.md"):

@@ -1,0 +1,77 @@
+"""Checks that the skills, their shared rules and the documentation agree. No dependencies."""
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILLS = ROOT / "skills"
+COMMANDS = {"spec", "spec-approved", "spec-impl", "spec-check", "spec-change", "spec-fix", "spec-ask", "spec-list"}
+OPTIONS = {"autoCreateBranch": "false", "autoImplementSteps": "false", "autoCheckAcceptanceCriteria": "true"}
+errors = []
+
+
+def check(ok, message):
+    if not ok:
+        errors.append(message)
+
+
+def read(path):
+    return path.read_text(encoding="utf-8")
+
+
+def section(text, title):
+    match = re.search(rf"^## {title}\n(.*?)(?=^## |\Z)", text, re.S | re.M)
+    return match and match[1].strip()
+
+
+skills = {p.parent.name: read(p) for p in SKILLS.glob("*/SKILL.md")}
+check(set(skills) == COMMANDS, f"skills: expected {sorted(COMMANDS)}, found {sorted(skills)}")
+
+for name, text in skills.items():
+    parts = text.split("---\n", 2)
+    check(len(parts) == 3 and not parts[0], f"{name}: the front matter is missing")
+    fields = dict(line.split(": ", 1) for line in parts[1].strip().split("\n"))
+    check(fields.get("name") == name, f"{name}: the name does not match the folder")
+    check(20 < len(fields.get("description", "")) <= 1024, f"{name}: invalid description")
+    check(fields.get("disable-model-invocation") == "true", f"{name}: Claude could run it by itself")
+    for key, value in fields.items():
+        # Invalid YAML makes the installer skip the skill without a message.
+        check(value.startswith('"') or not re.search(r"^[\[{&*!|>%@`']|: | #", value), f"{name}: quote the value of {key}")
+    for command in re.findall(r"^!`(.*)`$", text, re.M):
+        # An argument could break the command or run something else.
+        check("$ARGUMENTS" not in command, f"{name}: arguments inside a shell command")
+        check("||" in command or command.startswith("date"), f"{name}: '{command}' stops the skill if it fails")
+    tools = fields.get("allowed-tools", "")
+    check("git push" not in tools, f"{name}: push must always ask")
+    if name in ("spec-ask", "spec-list"):
+        check(not re.search(r"\b(Edit|Write|git add|git commit)\b", tools), f"{name}: must be read-only")
+    check(("git commit" in tools) == (section(text, "Commits") is not None), f"{name}: commits without their rules, or the opposite")
+
+for title in ("Commits", "Find the spec"):
+    versions = {section(t, title) for t in skills.values()} - {None}
+    check(len(versions) == 1, f"section '{title}' differs between skills")
+closing = [re.search(r"^1\. Run every check of the project.*?Do not create a tag\.$", skills[n], re.S | re.M) for n in ("spec-impl", "spec-check")]
+check(all(closing) and closing[0][0] == closing[1][0], "the closing steps of spec-impl and spec-check differ")
+
+for path in (SKILLS / "spec/SKILL.md", ROOT / "docs/CONFIGURATION.md"):
+    block = re.search(r"```yaml\n(.*?)```", read(path), re.S)
+    found = dict(re.findall(r"^(\w+): (\w+)$", block[1], re.M)) if block else {}
+    check(found == OPTIONS, f"{path.name}: the options do not match")
+for option, value in OPTIONS.items():
+    check(f"`{option}: {value}`" in skills["spec-impl"], f"spec-impl: wrong default for {option}")
+
+documents = [*ROOT.glob("*.md"), *(ROOT / "docs").glob("*.md"), *(ROOT / "examples").glob("*.md")]
+for path in [*documents, *SKILLS.rglob("*.md")]:
+    for command in re.findall(r"(?<![\w./])/(spec(?:-[a-z]+)*)\b(?![/.])", read(path)):
+        check(command in COMMANDS, f"{path.name}: /{command} does not exist")
+for path in documents:
+    for link in re.findall(r"\]\(([^)#]+)", read(path)):
+        check(link.startswith(("http", "mailto")) or (path.parent / link).exists(), f"{path.name}: broken link {link}")
+for command in COMMANDS:
+    for path in (ROOT / "README.md", ROOT / "docs/COMMANDS.md"):
+        check(f"`/{command}" in read(path), f"{path.name}: /{command} is not documented")
+
+for error in errors:
+    print(f"- {error}")
+print(f"{len(errors)} errors" if errors else f"OK: {len(skills)} skills")
+sys.exit(bool(errors))

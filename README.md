@@ -1,0 +1,132 @@
+<div align="center">
+
+# SpecFlow
+
+### Agree on what will be built before the code exists. Specs for Claude Code, in three commands
+
+[![CI](https://github.com/iangeldm/specflow/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/iangeldm/specflow/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/badge/version-0.1.0-10B981)](CHANGELOG.md)
+[![License](https://img.shields.io/badge/license-MIT-000000)](LICENSE)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-iangeldm-FFDD00?logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/iangeldm)
+
+[**Commands**](docs/COMMANDS.md) &nbsp;•&nbsp;
+[**Configuration**](docs/CONFIGURATION.md) &nbsp;•&nbsp;
+[**Changelog**](CHANGELOG.md) &nbsp;•&nbsp;
+[**Contributing**](CONTRIBUTING.md) &nbsp;•&nbsp;
+[**Support**](#support-the-project)
+
+</div>
+
+---
+
+## What it is
+
+You describe a feature. Claude studies your project, questions what is not clear and writes a spec with everything needed to
+build it. You approve it, and Claude implements it step by step.
+
+- **It asks first:** with options to choose from, about your code and your case.
+- **One file per feature:** solution, steps, criteria and decisions, in `specs/`.
+- **One commit per step:** only if the checks pass, and without AI signatures.
+- **It proves the result:** each acceptance criterion needs real evidence.
+
+## Install
+
+```bash
+npx skills add iangeldm/specflow --skill '*' --agent claude-code
+```
+
+Add `--global` to have it in all your projects.
+
+## How it works
+
+```text
+/spec Assign each chat to an advisor according to the customer segment
+/spec-approved @specs/01-assign-chats-by-segment.md
+/spec-impl @specs/01-assign-chats-by-segment.md
+```
+
+1. **`/spec`** studies, asks and writes the spec as `pending`. It does not touch the code.
+2. **`/spec-approved`** marks it as `approved` and offers to commit it.
+3. **`/spec-impl`** implements it. It refuses if the spec is not approved or there are uncommitted changes.
+
+And when you need them:
+
+| Command | For |
+| --- | --- |
+| `/spec-check` | Checking the acceptance criteria |
+| `/spec-change` | Changing or extending a spec |
+| `/spec-fix` | Correcting something already implemented |
+| `/spec-ask` | Asking about a spec, or for a critical opinion |
+| `/spec-list` | Seeing what is pending |
+
+## Good to know
+
+- Made for Claude Code. Other agents can read the files, but they are not tested and some features only exist there.
+- The rules are instructions that Claude follows, not a program that enforces them. Review the spec and the commits.
+- If you have a personal skill with the same name in `~/.claude/skills/`, Claude Code uses that one.
+
+## Stack
+
+[Agent skills](https://code.claude.com/docs/en/skills) in Markdown. There is nothing to compile.
+
+## Getting started
+
+Requirements:
+
+- [Claude Code](https://code.claude.com)
+- **Git**
+- **Node.js**, only to install with `npx`
+
+To work on SpecFlow:
+
+```bash
+git clone https://github.com/iangeldm/specflow.git
+cd specflow
+python tests/check.py
+```
+
+## Documentation
+
+| Document | Contents |
+| --- | --- |
+| [Commands](docs/COMMANDS.md) | The 8 commands and the statuses |
+| [Configuration](docs/CONFIGURATION.md) | Options, commits and permissions |
+| [Example](examples/01-assign-chats-by-segment.md) | A spec written with `/spec`, in Spanish |
+| [`PRODUCT.md`](PRODUCT.md) | Users, purpose and voice |
+| [`CHANGELOG.md`](CHANGELOG.md) | Version history |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to contribute |
+| [`SECURITY.md`](SECURITY.md) | Supported versions and how to report a flaw |
+
+## Support the project
+
+If SpecFlow helps you, you can buy me a coffee or give the repo a star ⭐.
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support%20SpecFlow-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/iangeldm)
+
+## License
+
+Code released under the [MIT](LICENSE) license. You can use, copy, modify and
+distribute it for anything you like, on one condition: keep the copyright notice.
+
+## Credits
+
+SpecFlow started from the `spec` and `spec-impl` skills by **Fernando Herrera**, published under the MIT license. Thank you.
+
+## Author
+
+**Angel De La Torre**
+
+- GitHub: [@iangeldm](https://github.com/iangeldm)
+- LinkedIn: [@iangeldm](https://www.linkedin.com/in/iangeldm)
+- X: [@iangeldm](https://x.com/iangeldm)
+- Website: [angeldm.dev](https://angeldm.dev)
+
+---
+
+<div align="center">
+
+If anything in this repo helped you, leave a star ⭐
+
+A project by [Angel DM](https://angeldm.dev)
+
+</div>

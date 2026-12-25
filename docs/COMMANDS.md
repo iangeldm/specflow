@@ -1,6 +1,6 @@
 # Commands
 
-Only you can run them: Claude does not start them by itself. `@spec` can be the path (`@specs/39-advisors.md`), the number
+Only you start them: the agent must not do it by itself. In Codex, write `$spec` instead of `/spec`. `@spec` can be the path (`@specs/39-advisors.md`), the number
 (`39`) or the slug. If only one spec fits, you can omit it.
 
 | Command | What it does | Changes |

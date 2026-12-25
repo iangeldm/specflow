@@ -47,8 +47,13 @@ for name, text in skills.items():
         check(not re.search(r"\b(Edit|Write|git add|git commit)\b", tools), f"{name}: must be read-only")
     check(("git commit" in tools) == (section(text, "Commits") is not None), f"{name}: commits without their rules, or the opposite")
 
-for title in ("Commits", "Find the spec"):
-    versions = {section(t, title) for t in skills.values()} - {None}
+for name, text in skills.items():
+    check(section(text, "Any agent") is not None, f"{name}: the section 'Any agent' is missing")
+    codex = SKILLS / name / "agents/openai.yaml"
+    check(codex.exists() and "allow_implicit_invocation: false" in read(codex), f"{name}: Codex could run it by itself")
+
+for title in ("Any agent", "Commits", "Find the spec"):
+    versions = {(section(t, title) or "").replace(f"/{n}`", "/X`").replace(f"${n}`", "$X`") for n, t in skills.items()} - {""}
     check(len(versions) == 1, f"section '{title}' differs between skills")
 closing = [re.search(r"^1\. Run every check of the project.*?Do not create a tag\.$", skills[n], re.S | re.M) for n in ("spec-impl", "spec-check")]
 check(all(closing) and closing[0][0] == closing[1][0], "the closing steps of spec-impl and spec-check differ")

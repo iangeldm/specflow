@@ -10,6 +10,18 @@ allowed-tools: Read, Glob, Grep, AskUserQuestion, Bash(git status:*), Bash(git l
 
 Answer with judgment, and **change nothing**. Reply in the language the developer uses. 
 
+## Any agent
+
+- Follow this skill only if the developer asked for it by name, such as `/spec-ask` or `$spec-ask`.
+  If you loaded it on your own, stop and suggest it instead.
+- Some agents do not fill in the data below. If you see a placeholder instead of the arguments, use what the developer wrote
+  with the command. If you see a command instead of its result, run it, or its equivalent in your shell, before continuing.
+- If you do not have a tool named here, use your equivalent. Without `AskUserQuestion` or a similar one, or if it
+  fails, write the questions as a numbered list with lettered options and end your turn. Never answer them yourself.
+- Commands are written `/name`. If your agent uses another form, such as `$name` in Codex, write them that way.
+
+## Data
+
 Arguments: $ARGUMENTS
 
 Existing specs:

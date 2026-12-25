@@ -2,7 +2,7 @@
 
 # SpecFlow
 
-### Agree on what will be built before the code exists. Specs for Claude Code, in three commands
+### Agree on what will be built before the code exists. Specs for your coding agent, in three commands
 
 [![CI](https://github.com/iangeldm/specflow/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/iangeldm/specflow/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/version-0.1.0-10B981)](CHANGELOG.md)
@@ -21,8 +21,8 @@
 
 ## What it is
 
-You describe a feature. Claude studies your project, questions what is not clear and writes a spec with everything needed to
-build it. You approve it, and Claude implements it step by step.
+You describe a feature. Your agent studies your project, questions what is not clear and writes a spec with everything needed to
+build it. You approve it, and the agent implements it step by step.
 
 - **It asks first:** with options to choose from, about your code and your case.
 - **One file per feature:** solution, steps, criteria and decisions, in `specs/`.
@@ -32,10 +32,21 @@ build it. You approve it, and Claude implements it step by step.
 ## Install
 
 ```bash
-npx skills add iangeldm/specflow --skill '*' --agent claude-code
+npx skills add iangeldm/specflow --skill '*'
 ```
 
-Add `--global` to have it in all your projects.
+It asks which agents you use and puts the skills where each one reads them. To choose without questions, add
+`--agent claude-code`, `--agent codex` or `--agent cursor`. Add `--global` to have it in all your projects.
+
+| Agent | Folder | How to run a command | Status |
+| --- | --- | --- | --- |
+| Claude Code | `.claude/skills/` | `/spec` | Tested |
+| OpenCode | `.agents/skills/` | `/spec` | Tested |
+| Codex | `.agents/skills/` | `$spec` | Adapted, not tested yet |
+| Cursor | `.agents/skills/` | `/spec` | Adapted, not tested yet |
+| Others with [Agent Skills](https://agentskills.io) | `.agents/skills/` | Ask for the skill by name | Not tested |
+
+If you try it in another agent, [tell us how it went](https://github.com/iangeldm/specflow/issues/new/choose).
 
 ## How it works
 
@@ -61,19 +72,20 @@ And when you need them:
 
 ## Good to know
 
-- Made for Claude Code. Other agents can read the files, but they are not tested and some features only exist there.
-- The rules are instructions that Claude follows, not a program that enforces them. Review the spec and the commits.
+- Only you should start these commands. Claude Code enforces it, and Codex has a setting for it that is included. In other
+  agents it can depend on the instructions.
+- The rules are instructions that the agent follows, not a program that enforces them. Review the spec and the commits.
 - If you have a personal skill with the same name in `~/.claude/skills/`, Claude Code uses that one.
 
 ## Stack
 
-[Agent skills](https://code.claude.com/docs/en/skills) in Markdown. There is nothing to compile.
+[Agent Skills](https://agentskills.io) in Markdown. There is nothing to compile.
 
 ## Getting started
 
 Requirements:
 
-- [Claude Code](https://code.claude.com)
+- A coding agent that supports skills, such as [Claude Code](https://code.claude.com)
 - **Git**
 - **Node.js**, only to install with `npx`
 

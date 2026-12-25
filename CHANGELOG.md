@@ -13,5 +13,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `/spec-check`, `/spec-change`, `/spec-fix`, `/spec-ask` and `/spec-list`.
 - Independent final review by a subagent in `medium` and `large` specs.
 - Update of the documentation that a change leaves out of date.
+- Support for other agents: Codex, Cursor, OpenCode and those that read `.agents/skills/`.
 - Configuration in `specs/.spec-config.yml`.
 - Support for older specs with a `> **Status:**` or `> **Estado:**` header.

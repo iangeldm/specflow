@@ -40,6 +40,8 @@ signature of Claude Code everywhere, also outside SpecFlow, add this to your `~/
 
 ## Permissions
 
+This applies to Claude Code. Other agents use their own permissions and may ask more often.
+
 While a command runs, it can read and edit files, and use `git add` and `git commit`, without asking. If you continue the
 conversation with a new message, the usual permissions apply again. Claude Code asks before running your
 tests or your build. To avoid it, allow those commands in the `permissions.allow` of your settings.

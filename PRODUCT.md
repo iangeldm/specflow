@@ -2,11 +2,11 @@
 
 ## Platform
 
-Skills for Claude Code. Plain Markdown, without programs, hooks or dependencies.
+Skills for coding agents, developed with Claude Code. Plain Markdown, without programs, hooks or dependencies.
 
 ## Users
 
-- **Primary:** developers who build with Claude Code and want to agree on what will be built before the code exists.
+- **Primary:** developers who build with a coding agent and want to agree on what will be built before the code exists.
 
 ## Product Purpose
 

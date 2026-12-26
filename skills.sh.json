@@ -1,0 +1,14 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "hidden": [
+    "spec",
+    "spec-plan",
+    "spec-approved",
+    "spec-impl",
+    "spec-check",
+    "spec-change",
+    "spec-fix",
+    "spec-ask",
+    "spec-list"
+  ]
+}

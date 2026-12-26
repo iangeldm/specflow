@@ -73,6 +73,7 @@ And when you need them:
 | `/spec-fix` | Correcting something already implemented |
 | `/spec-ask` | Asking about a spec, or for a critical opinion |
 | `/spec-list` | Seeing what is pending |
+| `/specflow` | Seeing the commands, and installing the missing ones |
 
 ### When you want many things at once
 
@@ -115,7 +116,7 @@ python tests/check.py
 
 | Document | Contents |
 | --- | --- |
-| [Commands](docs/COMMANDS.md) | The 9 commands and the statuses |
+| [Commands](docs/COMMANDS.md) | The 10 commands and the statuses |
 | [Configuration](docs/CONFIGURATION.md) | Options, commits and permissions |
 | [Example](examples/01-assign-chats-by-segment.md) | A spec written with `/spec`, in Spanish |
 | [`PRODUCT.md`](PRODUCT.md) | Users, purpose and voice |

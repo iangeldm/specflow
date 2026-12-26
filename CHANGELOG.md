@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `/specflow`: presents the package and offers to install the commands that are missing.
+
+### Changed
+
+- skills.sh lists only `specflow`, as the entry to the whole package. The installation does not change.
+
 ## [0.1.0] — 2026-12-26
 
 ### Added

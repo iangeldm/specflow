@@ -37,7 +37,8 @@ npx skills add ./path/to/specflow --skill '*' --agent claude-code
 The skills must work in any agent: the section "Any agent" covers what others do not support, and `agents/openai.yaml` stops
 Codex from starting them by itself.
 
-If you add or rename a command, update [docs/COMMANDS.md](docs/COMMANDS.md) and the README. Before adding one, consider
+If you add or rename a command, update [docs/COMMANDS.md](docs/COMMANDS.md), the README and `skills.sh.json`, which hides
+from skills.sh every skill except `specflow`, and the table in `skills/specflow/SKILL.md`. Before adding one, consider
 whether an existing command can do it: SpecFlow must stay small.
 
 ## Commit structure

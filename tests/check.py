@@ -1,11 +1,12 @@
 """Checks that the skills, their shared rules and the documentation agree. No dependencies."""
+import json
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
-COMMANDS = {"spec", "spec-plan", "spec-approved", "spec-impl", "spec-check", "spec-change", "spec-fix", "spec-ask", "spec-list"}
+COMMANDS = {"specflow", "spec", "spec-plan", "spec-approved", "spec-impl", "spec-check", "spec-change", "spec-fix", "spec-ask", "spec-list"}
 OPTIONS = {"autoCreateBranch": "false", "autoImplementSteps": "false", "autoCheckAcceptanceCriteria": "true"}
 errors = []
 
@@ -97,8 +98,11 @@ for path in documents:
         link = link[0] or link[1]
         check(link.startswith(("http", "mailto")) or (path.parent / link).exists(), f"{path.name}: broken link {link}")
 for command in COMMANDS:
-    for path in (ROOT / "README.md", ROOT / "docs/COMMANDS.md"):
+    for path in (ROOT / "README.md", ROOT / "docs/COMMANDS.md", SKILLS / "specflow/SKILL.md"):
         check(f"`/{command}" in read(path), f"{path.name}: /{command} is not documented")
+
+hidden = json.loads(read(ROOT / "skills.sh.json"))["hidden"]
+check(sorted(hidden) == sorted(COMMANDS - {"specflow"}), "skills.sh.json: it must hide every skill except specflow")
 
 for error in errors:
     print(f"- {error}")

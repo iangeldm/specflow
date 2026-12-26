@@ -14,6 +14,7 @@ Only you start them: the agent must not do it by itself. In Codex, write `$spec`
 | `/spec-fix @spec <problem>` | Fixes or improves something already implemented | Code and spec |
 | `/spec-ask @spec <question>` | Answers, or gives a critical opinion | Nothing |
 | `/spec-list [filter]` | Shows status, progress and next step | Nothing |
+| `/specflow` | Presents the commands and offers to install the missing ones | Nothing in your code |
 
 ## Status
 

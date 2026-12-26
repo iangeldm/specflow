@@ -27,6 +27,7 @@ You describe a feature. Your agent studies your project, questions what is not c
 build it. You approve it, and the agent implements it step by step.
 
 - **It asks first:** with options to choose from, about your code and your case.
+- **It splits what is too large:** a long list of requests becomes an ordered plan of specs.
 - **One file per feature:** solution, steps, criteria and decisions, in `specs/`.
 - **One commit per step:** only if the checks pass, and without AI signatures.
 - **It proves the result:** each acceptance criterion needs real evidence.
@@ -66,11 +67,22 @@ And when you need them:
 
 | Command | For |
 | --- | --- |
+| `/spec-plan` | Turning a long list of features into ordered specs |
 | `/spec-check` | Checking the acceptance criteria |
 | `/spec-change` | Changing or extending a spec |
 | `/spec-fix` | Correcting something already implemented |
 | `/spec-ask` | Asking about a spec, or for a critical opinion |
 | `/spec-list` | Seeing what is pending |
+
+### When you want many things at once
+
+```text
+/spec-plan Fix the login, add dark mode, export the reports to CSV and redesign the home page...
+/spec 1
+```
+
+`/spec-plan` goes through everything you asked for, asks up to 15 questions and writes `docs/SPEC-PLAN.md`: a table with the
+status of each spec and a prompt for each one. `/spec 1` creates the first, and the other commands keep the table up to date.
 
 ## Good to know
 
@@ -103,7 +115,7 @@ python tests/check.py
 
 | Document | Contents |
 | --- | --- |
-| [Commands](docs/COMMANDS.md) | The 8 commands and the statuses |
+| [Commands](docs/COMMANDS.md) | The 9 commands and the statuses |
 | [Configuration](docs/CONFIGURATION.md) | Options, commits and permissions |
 | [Example](examples/01-assign-chats-by-segment.md) | A spec written with `/spec`, in Spanish |
 | [`PRODUCT.md`](PRODUCT.md) | Users, purpose and voice |

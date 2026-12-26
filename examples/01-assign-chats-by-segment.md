@@ -1,26 +1,25 @@
----
-id: 1
-title: "Asignar chats a asesores según el segmento del cliente"
-status: pending
-type: feature
-size: small
-currentVersion: 1.2.0
-targetVersion: 1.3.0
-dependsOn: []
-newDependencies: []
-branch: null
-createdAt: 2026-12-24
-approvedAt: null
-implementedAt: null
----
+# SPEC 01 — Asignar chats a asesores según el segmento del cliente
 
-# Spec 01: Asignar chats a asesores según el segmento del cliente
+> **Estado:** Pendiente  
+> **Tipo:** Funcionalidad  
+> **Tamaño:** Pequeño  
+> **Versión actual:** v1.2.0  
+> **Versión objetivo:** v1.3.0  
+> **Depende de:** —  
+> **Dependencias nuevas:** —  
+> **Rama:** —  
+> **Creada:** 2026-12-24  
+> **Aprobada:** —  
+> **Implementada:** —  
+> **Objetivo:** Cada chat se asigna al asesor con menos chats abiertos entre los que atienden el segmento del cliente.
 
-> Cada chat se asigna al asesor con menos chats abiertos entre los que atienden el segmento del cliente.
+---
 
 ## Por qué
 
 El CRM abre y cierra chats, pero no dice qué asesor atiende cada uno. `store.advisors` existe y nada lo usa.
+
+---
 
 ## Alcance
 
@@ -41,12 +40,16 @@ El CRM abre y cierra chats, pero no dice qué asesor atiende cada uno. `store.ad
 - Lista fija de segmentos o segmento "general".
 - Interfaz e integración con WhatsApp.
 
+---
+
 ## Contexto del proyecto
 
 - `src/chats.js`: `createStore`, `openChat`, `closeChat`. Todo el cambio de código va aquí.
 - `tests/chats.test.js`: `node:test` y `node:assert/strict`. Los tests nuevos van aquí.
 - `README.md`: Node 26, sin dependencias, datos en memoria, cada función de `src/` tiene test.
 - `npm test` ejecuta `node --test`.
+
+---
 
 ## Solución técnica
 
@@ -68,6 +71,8 @@ La carga se calcula a partir de `store.chats` en cada asignación. No se guardan
 
 `closeChat` no cambia: el chat cerrado conserva su `advisorId` y deja de contar como carga.
 
+---
+
 ## Datos
 
 ```js
@@ -76,6 +81,8 @@ La carga se calcula a partir de `store.chats` en cada asignación. No se guardan
 ```
 
 Los datos viven en memoria. No hay datos existentes que migrar.
+
+---
 
 ## Plan de implementación
 
@@ -100,6 +107,8 @@ Los datos viven en memoria. No hay datos existentes que migrar.
   - Covers: AC-7, AC-8
   - Commit: `feat: assign pending chats to new advisors`
 
+---
+
 ## Criterios de aceptación
 
 - [ ] **AC-1** (test): Dado un store vacío, al llamar `addAdvisor(store, 'Ana', ['ventas', 'soporte'])`, `store.advisors` contiene `{ id: 1, name: 'Ana', segments: ['ventas', 'soporte'] }`.
@@ -110,6 +119,8 @@ Los datos viven en memoria. No hay datos existentes que migrar.
 - [ ] **AC-6** (test): Un chat abierto sin segmento, o con un segmento que nadie atiende, queda `open` con `advisorId: null`.
 - [ ] **AC-7** (test): Dados dos chats pendientes de `ventas`, al registrar un asesor de `ventas`, ambos quedan asignados a él.
 - [ ] **AC-8** (test): Al registrar un asesor, no cambian los chats cerrados, los de otro segmento ni los ya asignados.
+
+---
 
 ## Casos límite y errores
 
@@ -122,6 +133,8 @@ Los datos viven en memoria. No hay datos existentes que migrar.
 | Dos asesores con el mismo nombre | Permitido, se distinguen por `id` |
 | El primer asesor de un segmento recibe muchos pendientes | Los recibe todos, no hay tope |
 
+---
+
 ## Decisiones
 
 - **Elegido:** el segmento llega como argumento de `openChat`. **Descartado:** registro de clientes y selección posterior por el cliente.
@@ -130,17 +143,23 @@ Los datos viven en memoria. No hay datos existentes que migrar.
 - **Elegido:** segmentos de texto libre y asignación de pendientes al registrar asesores. **Descartado:** lista fija de segmentos.
 - **Decidido al redactar:** validaciones de `addAdvisor`, coincidencia exacta de segmentos y todo el código en `src/chats.js`.
 
+---
+
 ## Riesgos
 
 | Riesgo | Mitigación |
 | --- | --- |
 | Un error de escritura en un segmento deja chats pendientes sin aviso | Ninguna en esta spec. Se ven por `advisorId: null` |
 
+---
+
 ## Reglas de commit
 
 - Un commit por paso, solo cuando su check pasa. El siguiente paso no empieza antes.
 - Conventional Commits, como `feat: add chats`.
 - Mensajes limpios sobre el cambio. Sin coautores, sin "Generated with" y sin nombres de herramientas o modelos de IA en commits, ramas o pull requests.
+
+---
 
 ## Historial
 

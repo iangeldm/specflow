@@ -17,6 +17,7 @@ history. It works when the first result is the expected one.
 
 - Three commands for the normal case.
 - It doubts and asks before writing.
+- A long request becomes an ordered plan of specs.
 - One file per feature, in the repository.
 - One commit per step, without AI signatures.
 
@@ -28,4 +29,4 @@ history. It works when the first result is the expected one.
 ## Out of scope
 
 - Approving, pushing or publishing without the developer.
-- Project management: people, dates or boards.
+- Project management: people, dates or boards. The plan is only an ordered list of specs and their status.
